@@ -17,7 +17,6 @@ struct Student {
     double gpa{};
 };
 
-// ---------- Utility I/O helpers ----------
 string read_line(const string& prompt) {
     cout << prompt;
     string s;
@@ -26,7 +25,7 @@ string read_line(const string& prompt) {
 }
 
 string sanitize_commas(string s) {
-    // Remove commas to avoid breaking CSV format
+    //Remove commas to avoid breaking CSV format
     s.erase(remove(s.begin(), s.end(), ','), s.end());
     return s;
 }
@@ -50,7 +49,6 @@ T read_number(const string& prompt, T minVal, T maxVal) {
     }
 }
 
-// ---------- Persistence (CSV) ----------
 const string DB_FILE = "students.csv";
 
 void save_students(const vector<Student>& students) {
@@ -73,10 +71,10 @@ vector<Student> load_students() {
     vector<Student> students;
     ifstream ifs(DB_FILE);
     if (!ifs) {
-        return students; // No file yet
+        return students; 
     }
     string line;
-    getline(ifs, line); // skip header
+    getline(ifs, line); 
     while (getline(ifs, line)) {
         istringstream ss(line);
         string col;
@@ -101,7 +99,7 @@ vector<Student> load_students() {
     return students;
 }
 
-// ---------- Core logic ----------
+//Core logic 
 int next_id(const vector<Student>& students) {
     int maxId = 0;
     for (const auto& s : students) maxId = max(maxId, s.id);
@@ -120,9 +118,9 @@ void add_student(vector<Student>& students) {
     s.id = next_id(students);
     cout << "\n-- Add Student --\n";
     s.name = sanitize_commas(read_line("Name: "));
-    s.age = read_number<int>("Age (10–120): ", 10, 120);
+    s.age = read_number<int>("Age (10â€“120): ", 10, 120);
     s.course = sanitize_commas(read_line("Course: "));
-    s.gpa = read_number<double>("GPA (0.0–4.0): ", 0.0, 4.0);
+    s.gpa = read_number<double>("GPA (0.0â€“4.0): ", 0.0, 4.0);
 
     students.push_back(s);
     save_students(students);
@@ -253,3 +251,4 @@ int main() {
         }
     }
 }
+
